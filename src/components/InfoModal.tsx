@@ -23,15 +23,16 @@ export default function InfoModal({ isOpen, onClose }: InfoModalProps) {
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-700">spec</p>
           <div className="space-y-3 font-mono text-xs leading-relaxed text-zinc-600">
-            <p><span className="text-zinc-400">KDF</span> PBKDF2-HMAC-SHA256 · 600 000 iter · 512-bit output</p>
-            <p><span className="text-zinc-400">input</span> UTF-8(masterKey ∥ "::" ∥ text) → PBKDF2 → SHA-256 → byte[]</p>
-            <p><span className="text-zinc-400">salt</span> "VaultKey::v1::d3r1v4t10n::2024" ∥ len(text) ∥ len(key)</p>
-            <p><span className="text-zinc-400">mapping</span> (b[2i] &lt;&lt; 8 | b[2i+1]) mod |charset| — two-byte sampling to minimize modulo bias</p>
-            <p><span className="text-zinc-400">guarantee</span> post-pass enforces ≥1 char per enabled class via deterministic index substitution</p>
-            <p><span className="text-zinc-400">entropy</span> H = L · log₂(|Σ|) bits &nbsp;·&nbsp; L=16, |Σ|=94 → ~104.6 bits</p>
-            <p><span className="text-zinc-400">expansion</span> ceil(2L / 32) SHA-256 rounds when output length exceeds hash width</p>
-            <p><span className="text-zinc-400">runtime</span> Web Crypto API (SubtleCrypto) · no dependencies · zero network I/O</p>
-            <p><span className="text-zinc-400">security</span> preimage resistance: 2⁵¹² · forward secrecy: loss of output ⊄ loss of key</p>
+            <p><span className="text-zinc-400">version</span> v2 — passwords differ from v1</p>
+            <p><span className="text-zinc-400">KDF</span> PBKDF2-HMAC-SHA256 · 600 000 iter · 512-bit seed</p>
+            <p><span className="text-zinc-400">input</span> UTF-8(masterKey ∥ "::" ∥ text)</p>
+            <p><span className="text-zinc-400">salt</span> "VaultKey::v2::d3r1v4t10n::2026" ∥ len(text) ∥ len(key) ∥ L ∥ types — fixed and public, not random</p>
+            <p><span className="text-zinc-400">stream</span> HMAC-SHA256(seed, 0) ∥ HMAC-SHA256(seed, 1) ∥ …</p>
+            <p><span className="text-zinc-400">mapping</span> b mod |Σ|, skipping b ≥ 256 − (256 mod |Σ|) — no modulo bias</p>
+            <p><span className="text-zinc-400">guarantee</span> ≥1 char per enabled type: a candidate missing one is discarded whole and the next is drawn</p>
+            <p><span className="text-zinc-400">entropy</span> H ≤ L · log₂(|Σ|) bits &nbsp;·&nbsp; L=16, |Σ|=88 → ~103.4 bits, and never more than your master key</p>
+            <p><span className="text-zinc-400">runtime</span> Web Crypto API (SubtleCrypto) · runs in your browser · stores and sends nothing</p>
+            <p><span className="text-zinc-400">limits</span> no recovery if you forget the master key · if it leaks, change every site</p>
           </div>
         </div>
       </div>

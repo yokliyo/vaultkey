@@ -4,6 +4,9 @@ A password generator that stores nothing. You type a master key and a text for e
 
 It is a single web page. Everything runs in your browser and nothing is sent anywhere.
 
+- v2 (current): https://vaultky.vercel.app
+- v1 (kept online for existing passwords): https://yokliyo.github.io/vaultkey/
+
 **Current version: v2.** The version is shown next to the title on the first screen. v2 gives different passwords from v1 for the same inputs.
 
 ## How it calculates a password

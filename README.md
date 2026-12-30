@@ -4,7 +4,7 @@ A password generator that stores nothing. You type a master key and a text for e
 
 It is a single web page. Everything runs in your browser and nothing is sent anywhere.
 
-**Current version: v2.** The version is shown at the bottom of every screen. v2 gives different passwords from v1 for the same inputs.
+**Current version: v2.** The version is shown next to the title on the first screen. v2 gives different passwords from v1 for the same inputs.
 
 ## How it calculates a password
 

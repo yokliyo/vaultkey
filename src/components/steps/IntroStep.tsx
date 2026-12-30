@@ -80,7 +80,7 @@ export default function IntroStep({ onNext, onShowInfo }: IntroStepProps) {
       </div>
 
       {/* Title letters */}
-      <h1 className="mb-4 text-5xl font-bold tracking-tight text-white" aria-label="VaultKey">
+      <h1 className="relative mb-4 text-5xl font-bold tracking-tight text-white" aria-label="VaultKey">
         {LETTERS.map((letter, i) => (
           <span
             key={i}
@@ -94,6 +94,12 @@ export default function IntroStep({ onNext, onShowInfo }: IntroStepProps) {
             {letter}
           </span>
         ))}
+        <span
+          className="absolute bottom-1.5 left-full ml-1.5 font-mono text-xs font-normal tracking-normal text-zinc-600"
+          style={{ opacity: iconsVisible ? 1 : 0, transition: "opacity 0.4s ease" }}
+        >
+          v2
+        </span>
       </h1>
 
       {/* Icons */}

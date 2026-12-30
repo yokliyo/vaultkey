@@ -23,7 +23,6 @@ export default function InfoModal({ isOpen, onClose }: InfoModalProps) {
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-700">spec</p>
           <div className="space-y-3 font-mono text-xs leading-relaxed text-zinc-600">
-            <p><span className="text-zinc-400">version</span> v2 — passwords differ from v1</p>
             <p><span className="text-zinc-400">KDF</span> PBKDF2-HMAC-SHA256 · 600 000 iter · 512-bit seed</p>
             <p><span className="text-zinc-400">input</span> UTF-8(masterKey ∥ "::" ∥ text)</p>
             <p><span className="text-zinc-400">salt</span> "VaultKey::v2::d3r1v4t10n::2026" ∥ len(text) ∥ len(key) ∥ L ∥ types — fixed and public, not random</p>
